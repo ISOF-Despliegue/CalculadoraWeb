@@ -1,0 +1,162 @@
+:root {
+  --bg: #000000;
+  --panel: #050505;
+  --number: #333333;
+  --control: #a5a5a5;
+  --control-text: #111111;
+  --operator: #ff9f0a;
+  --text: #ffffff;
+  --muted: #7c7c7c;
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top, #141414 0%, #050505 34%, #000000 68%),
+    #000000;
+  color: var(--text);
+  font-family: "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.app-shell {
+  width: min(100%, 430px);
+}
+
+.calculator {
+  background: linear-gradient(180deg, #040404 0%, #000000 100%);
+  border-radius: 36px;
+  padding: 24px 16px 18px;
+  box-shadow: var(--shadow);
+  min-height: 760px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.display {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 0 8px;
+}
+
+.history {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  min-height: 70px;
+  justify-content: flex-end;
+}
+
+.history-item {
+  width: 100%;
+  text-align: right;
+  color: var(--muted);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  opacity: 0.38;
+}
+
+.history-item:nth-last-child(2) {
+  opacity: 0.56;
+}
+
+.history-item:nth-last-child(1) {
+  opacity: 0.74;
+}
+
+.expression {
+  width: 100%;
+  min-height: 28px;
+  text-align: right;
+  color: var(--muted);
+  font-size: 1.25rem;
+}
+
+.result {
+  width: 100%;
+  text-align: right;
+  font-size: clamp(4rem, 7vw, 5.5rem);
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.key {
+  border: 0;
+  border-radius: 999px;
+  min-height: 82px;
+  font: inherit;
+  font-size: 1.75rem;
+  cursor: pointer;
+  transition: transform 120ms ease, filter 120ms ease;
+  color: var(--text);
+}
+
+.key:hover {
+  filter: brightness(1.08);
+}
+
+.key:active {
+  transform: scale(0.97);
+}
+
+.key-number {
+  background: var(--number);
+}
+
+.key-control {
+  background: var(--control);
+  color: var(--control-text);
+  font-size: 1.45rem;
+}
+
+.key-operator {
+  background: var(--operator);
+}
+
+.key-zero {
+  grid-column: span 2;
+  text-align: left;
+  padding-left: 34px;
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 0;
+  }
+
+  .app-shell {
+    width: 100%;
+  }
+
+  .calculator {
+    min-height: 100vh;
+    border-radius: 0;
+    padding-top: 48px;
+  }
+}

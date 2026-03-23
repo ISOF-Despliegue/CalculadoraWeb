@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CalculadoraWeb</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="calculator" aria-label="Calculadora estilo iOS">
+      <header class="display">
+        <div class="history" id="history" aria-live="polite"></div>
+        <div class="expression" id="expression"></div>
+        <div class="result" id="result">0</div>
+      </header>
+
+      <section class="keypad" aria-label="Teclado de calculadora">
+        <button class="key key-control" data-action="clear">AC</button>
+        <button class="key key-control" data-action="toggle-sign">+/-</button>
+        <button class="key key-control" data-action="percent">%</button>
+        <button class="key key-operator" data-action="operator" data-value="/">÷</button>
+
+        <button class="key key-number" data-action="digit" data-value="7">7</button>
+        <button class="key key-number" data-action="digit" data-value="8">8</button>
+        <button class="key key-number" data-action="digit" data-value="9">9</button>
+        <button class="key key-operator" data-action="operator" data-value="x">×</button>
+
+        <button class="key key-number" data-action="digit" data-value="4">4</button>
+        <button class="key key-number" data-action="digit" data-value="5">5</button>
+        <button class="key key-number" data-action="digit" data-value="6">6</button>
+        <button class="key key-operator" data-action="operator" data-value="-">−</button>
+
+        <button class="key key-number" data-action="digit" data-value="1">1</button>
+        <button class="key key-number" data-action="digit" data-value="2">2</button>
+        <button class="key key-number" data-action="digit" data-value="3">3</button>
+        <button class="key key-operator" data-action="operator" data-value="+">+</button>
+
+        <button class="key key-number key-zero" data-action="digit" data-value="0">0</button>
+        <button class="key key-number" data-action="decimal">.</button>
+        <button class="key key-operator" data-action="equals">=</button>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
